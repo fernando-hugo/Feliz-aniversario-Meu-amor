@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presente Especial 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 8vw;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 90vw;
+      max-width: 1200px;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 30px;
+      box-shadow: 0px 8px 30px rgba(0,0,0,0.5);
+      margin-bottom: 20px;
+    }
+
+    .slides {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .message {
+      display: none;
+      font-size: 6vw; /* reduzida para ficar proporcional */
+      color: black;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: fadeIn 3s forwards;
+      padding: 10px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Spotify estilizado como botão grande */
+    .spotify {
+      margin-top: 20px;
+    }
+
+    .spotify a {
+      display: inline-block;
+      background: #1DB954;
+      color: #fff;
+      font-size: 5vw;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+
+    .spotify a:hover {
+      transform: scale(1.1);
+    }
+
+    /* Corações animados */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 0, 100, 0.7);
+      font-size: 40px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    /* Ajustes responsivos */
+    @media(max-width: 768px){
+      h1 { font-size: 12vw; }
+      .spotify a { font-size: 7vw; padding: 12px 24px; }
+      .message { font-size: 8vw; } /* menor em celular */
+    }
+  </style>
+</head>
+<body>
+  <h1>Feliz Aniversário, Meu Amor 💕</h1>
+
+  <div class="slideshow-container">
+    <!-- 20 fotos .png -->
+    <img class="slides" src="foto1.png" alt="Foto 1">
+    <img class="slides" src="foto2.png" alt="Foto 2">
+    <img class="slides" src="foto3.png" alt="Foto 3">
+    <img class="slides" src="foto4.png" alt="Foto 4">
+    <img class="slides" src="foto5.png" alt="Foto 5">
+    <img class="slides" src="foto6.png" alt="Foto 6">
+    <img class="slides" src="foto7.png" alt="Foto 7">
+    <img class="slides" src="foto8.png" alt="Foto 8">
+    <img class="slides" src="foto9.png" alt="Foto 9">
+    <img class="slides" src="foto10.png" alt="Foto 10">
+    <img class="slides" src="foto11.png" alt="Foto 11">
+    <img class="slides" src="foto12.png" alt="Foto 12">
+    <img class="slides" src="foto13.png" alt="Foto 13">
+    <img class="slides" src="foto14.png" alt="Foto 14">
+    <img class="slides" src="foto15.png" alt="Foto 15">
+    <img class="slides" src="foto16.png" alt="Foto 16">
+    <img class="slides" src="foto17.png" alt="Foto 17">
+    <img class="slides" src="foto18.png" alt="Foto 18">
+    <img class="slides" src="foto19.png" alt="Foto 19">
+    <img class="slides" src="foto20.png" alt="Foto 20">
+  </div>
+
+  <!-- Mensagem surpresa -->
+  <div class="message">✨ O melhor presente da minha vida é ter você! ✨</div>
+
+  <!-- Player Spotify estilizado como botão -->
+  <div class="spotify">
+    <a href="https://open.spotify.com/intl-pt/track/44pllb9f5QwcrD2kKc0gS0?si=d399aefcdac04729" target="_blank">
+      ▶ Ouvir nossa música
+    </a>
+  </div>
+
+  <script>
+    // Carrossel
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slides");
+    const message = document.querySelector(".message");
+
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      if (slideIndex < slides.length) {
+        slides[slideIndex].style.display = "block";
+        slideIndex++;
+        setTimeout(showSlides, 3000); // 3s por foto
+      } else {
+        message.style.display = "block";
+      }
+    }
+    showSlides();
+
+    // Corações animados
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
